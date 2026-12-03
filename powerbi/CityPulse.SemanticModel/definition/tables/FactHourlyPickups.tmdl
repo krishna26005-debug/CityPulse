@@ -3,24 +3,24 @@ table FactHourlyPickups
 
 	column date_key
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 6c009cff-77ec-548c-9b3f-e834e48d59d8
 		summarizeBy: none
 		sourceColumn: date_key
 
 	column pickup_hour
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: ec3f9933-3209-586d-9c08-d03f5ff035c7
 		summarizeBy: none
 		sourceColumn: pickup_hour
 
 	column pu_location_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 60d85c87-28c5-5973-92ef-f305d04a38f8
 		summarizeBy: none
 		sourceColumn: pu_location_id

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "time_v13",
   "position": {
     "x": 212,
@@ -13,6 +13,25 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimTime"
+                    }
+                  },
+                  "Property": "hour"
+                }
+              },
+              "queryRef": "DimTime.hour",
+              "nativeQueryRef": "hour",
+              "active": true
+            }
+          ]
+        },
         "Rows": {
           "projections": [
             {
@@ -28,25 +47,8 @@
               },
               "queryRef": "DimDate.dow_short",
               "nativeQueryRef": "Day",
+              "active": true,
               "displayName": "Day"
-            }
-          ]
-        },
-        "Columns": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DimTime"
-                    }
-                  },
-                  "Property": "hour"
-                }
-              },
-              "queryRef": "DimTime.hour",
-              "nativeQueryRef": "hour"
             }
           ]
         },
@@ -70,7 +72,6 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "grid": [
         {
@@ -331,6 +332,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

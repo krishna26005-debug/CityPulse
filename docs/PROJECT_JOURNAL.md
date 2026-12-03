@@ -202,6 +202,19 @@ Problems and fixes:
 - Checks: `validate_powerbi.py` gave 25/25 on the final report; all six pages were re-captured
   into `docs/screenshots/`.
 
+## Phase 12: Publication and deployment (2026-12-03/04)
+
+- Pushed to https://github.com/krishna26005-debug/CityPulse. Before the push: the Power BI
+  project was regenerated with the placeholder data folder; files to commit were scanned for
+  names, e-mail addresses, local paths and secrets (none); an unused experimental script was
+  removed. Commits use the owner's GitHub noreply address.
+- GitHub Actions ran on each push: 3 runs, all successful (tests and docker jobs).
+- A fresh clone, run without any local data directory, rendered all seven pages (AppTest).
+- The owner deployed the app on Streamlit Community Cloud: https://citypulse-nyc.streamlit.app/. A Playwright check of the
+  live app loaded all seven pages with no exceptions, and the replay button moved the counters
+  from 0 to 250. (On Community Cloud the app is served inside a frame; the check used the
+  direct app path `/~/+/`.)
+
 ## Status summary
 
 | Item | Status |
@@ -212,5 +225,5 @@ Problems and fixes:
 | Streamlit app (7 pages) | Done; tested with AppTest and a Playwright browser |
 | Power BI | Generated, refreshed and validated (25/25); screenshots captured |
 | Docker | Built and health check passed locally |
-| GitHub Actions | Workflow written; not yet run (needs a pushed repo) |
-| Public deployment | Not done; needs the owner's GitHub and Streamlit accounts |
+| GitHub Actions | 3 runs on `main`, all passed |
+| Public deployment | https://citypulse-nyc.streamlit.app/ (verified) |

@@ -46,11 +46,13 @@ Evidence:
 - `tests/test_live.py` (13 tests, incl. `test_replay_restart_does_not_double_count`).
 
 **5. Delivery**
-> Shipped the analysis as a **7-page Streamlit app** with a Docker image that passes its health
-> check, a CI workflow and **93 passing tests**. Documented one source-data recording change that
+> Shipped the analysis as a **publicly deployed 7-page Streamlit app** with a Docker image, a
+> GitHub Actions CI pipeline (tests + Docker health check) and **93 passing tests**. Documented one source-data recording change that
 > distorts year-over-year comparisons.
 
 Evidence:
+- live app: https://citypulse-nyc.streamlit.app/;
+- CI runs: https://github.com/krishna26005-debug/CityPulse/actions;
 - `app/views/` (7 pages);
 - `reports/VERIFICATION_REPORT.md`: Docker healthy, 93 passed;
 - `reports/DATA_QUALITY_REPORT.md`: recording change.
@@ -59,8 +61,6 @@ Evidence:
 
 ## Do not claim
 
-- A public deployment or URL: none exists yet.
-- That GitHub Actions ran: it has not.
 - Real-time or live data: the data is historical, and the replay is simulated.
 - Unmet demand, waiting times, efficiency gains, revenue impact or causal effects.
 - That the allocation scenario improves operations: it is a hypothetical proportional split.

@@ -18,8 +18,10 @@ An end-to-end analytics project on **71.1 million real NYC yellow-taxi trip reco
 > replays real historical trips and is labelled *Historical replay — simulated live updates*. The
 > sandbox events are synthetic test data. CityPulse is not affiliated with or endorsed by NYC TLC.
 
-**Live demo:** not deployed yet. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). It runs locally
-or in Docker in one command.
+**Live demo:** <https://citypulse-nyc.streamlit.app/> (Streamlit Community Cloud; a free app may take about 30 s to wake up).
+It also runs locally or in Docker in one command; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+[![CI](https://github.com/krishna26005-debug/CityPulse/actions/workflows/ci.yml/badge.svg)](https://github.com/krishna26005-debug/CityPulse/actions)
 
 ![Executive overview](docs/screenshots/overview.png)
 

@@ -35,11 +35,11 @@ python -m pytest            # pytest.ini: testpaths=tests, pythonpath=src tests 
 | Browser check of every app page | `python scripts/capture_screenshots.py --url http://localhost:8599` | 7 pages rendered, no exceptions; replay click changed counters 0 → 250 |
 | Docker image and health | `docker build -t citypulse:local .` then `docker run -p 8502:8501 citypulse:local` | Built; health `ok` about 4 s after start |
 | Refresh on real files | `python scripts/refresh_data.py --no-new` | 18 files unchanged; rebuilt and reconciled in about 50 s |
+| GitHub Actions (tests + docker jobs) | push to `main` | 3 runs, all successful (2026-12-03) |
+| Deployed app | `python scripts/capture_screenshots.py --url "https://citypulse-nyc.streamlit.app/~/+"` | 7 pages loaded, no exceptions; replay click 0 → 250 (2026-12-04) |
 
 ## Not tested
 
-- **GitHub Actions:** the workflow exists but has not run, because there is no remote repository.
-- **Public deployment:** none yet (`DEPLOYMENT.md`).
 - **Power BI Service:** publish and scheduled refresh were not attempted.
 - **Load and concurrency:** the app was tested by one user locally. The event store allows a
   single writer (DuckDB); simultaneous writers retry and may wait.

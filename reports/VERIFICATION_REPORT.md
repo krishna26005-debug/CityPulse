@@ -20,8 +20,8 @@ Docker Desktop and Power BI Desktop (Microsoft Store). "Not verified" means exac
 | 11 | Streamlit app (7 pages) | ✅ Verified locally and in Docker | AppTest (10 tests) and Playwright: 7 pages, 0 exceptions |
 | 12 | Test suite | ✅ 93 passed | `python -m pytest`: 93 passed in 13.95 s (final run) |
 | 13 | Docker | ✅ Verified locally | Image built; `healthy`; non-root user; HTTP 200 |
-| 14 | GitHub Actions | ⚠️ Not verified | Workflow written; never run (no remote repository) |
-| 15 | Public deployment | ❌ Not done | Needs the owner's GitHub and Streamlit accounts and authorisation |
+| 14 | GitHub Actions | ✅ Verified | 3 runs on `main`, tests and docker jobs passed (https://github.com/krishna26005-debug/CityPulse/actions) |
+| 15 | Public deployment | ✅ Verified | https://citypulse-nyc.streamlit.app/: 7 pages loaded with no exceptions; replay click 0 → 250 (Playwright, 2026-12-04) |
 | 16 | Power BI Service publish | ❌ Not done | Needs a Power BI account; not requested |
 
 ## Details
@@ -116,7 +116,4 @@ These are single-user local measurements, not load tests.
 
 ## Not verified / outstanding
 
-1. GitHub Actions run: needs a pushed repository.
-2. Public deployment URL: needs the owner's accounts and authorisation.
-3. Fresh Power BI screenshots of pages 4–5 after the final layout tweak.
-4. Accuracy of the forward forecast for 2026-10-01: needs the October 2026 TLC file.
+1. Accuracy of the forward forecast for 2026-10-01: needs the October 2026 TLC file.

@@ -3,8 +3,8 @@ table FactMonthlyKPIs
 
 	column month_start
 		dataType: dateTime
-		formatString: yyyy-mm-dd
 		isHidden
+		formatString: yyyy-mm-dd
 		lineageTag: ac6013ef-a1eb-5611-8106-6c1d32e3cc70
 		summarizeBy: none
 		sourceColumn: month_start
@@ -36,8 +36,8 @@ table FactMonthlyKPIs
 
 	column month_key
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: edd12b8a-3620-523e-aba6-29f781312d9c
 		summarizeBy: none
 		sourceColumn: month_key

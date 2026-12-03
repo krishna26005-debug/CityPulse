@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "forecast_v12",
   "position": {
     "x": 896,
@@ -27,13 +27,13 @@
                 }
               },
               "queryRef": "DimPickupZone.zone_label",
-              "nativeQueryRef": "zone_label"
+              "nativeQueryRef": "zone_label",
+              "active": true
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "data": [
         {
@@ -136,17 +136,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'BottomOnly'"
-                }
-              }
-            },
-            "outlineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#ffc845'"
-                    }
-                  }
                 }
               }
             }
@@ -332,6 +321,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

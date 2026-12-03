@@ -2,8 +2,10 @@
 
 **Status (2026-12-04):**
 - Source: https://github.com/krishna26005-debug/CityPulse (pushed 2026-12-03).
-- **Not publicly deployed yet.** No public URL exists until the Streamlit Community Cloud steps
-  below are completed with the owner's account.
+- **Deployed on Streamlit Community Cloud:** https://citypulse-nyc.streamlit.app/ (deployed by the owner on 2026-12-03).
+  Checked on 2026-12-04 with a Playwright browser: all seven pages loaded with no exceptions, and
+  "Ingest next replay batch" moved the counters from 0 to 250.
+- GitHub Actions: 3 runs on `main`, all successful (tests and docker jobs).
 - A fresh clone of the repository, run without any local data directory, rendered all seven app
   pages with no exceptions (Streamlit AppTest, 2026-12-04).
 - Docker was verified locally (see "Docker").
@@ -75,8 +77,8 @@ used.
    synthetic fixtures and committed artifacts, with no network access.
 2. **docker:** builds the image, starts a container and polls `/_stcore/health` for up to 60 s.
 
-It has not run yet, because the repo has not been pushed. The same steps were run locally (see
-`TESTING.md` and `reports/VERIFICATION_REPORT.md`).
+It has run on every push to `main` since 2026-12-03; all three runs so far passed both jobs
+(https://github.com/krishna26005-debug/CityPulse/actions).
 
 ## Updating the deployed data (monthly)
 
