@@ -8,8 +8,6 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_ProTooling = ["DevMode"]
-
 ref table DimDate
 ref table DimTime
 ref table DimPickupZone
@@ -19,6 +17,3 @@ ref table FactZonePairMonthly
 ref table FactMonthlyKPIs
 ref table FactForecast
 ref table _Measures
-
-ref cultureInfo en-US
-

@@ -17,8 +17,7 @@ data/tmp/
 *.part
 
 # Power BI local cache and user settings
-powerbi/**/.pbi/cache.abf
-powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/
 
 # OS / editors
 .DS_Store

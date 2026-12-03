@@ -114,7 +114,7 @@ table _Measures
 		lineageTag: 84fc3595-3a3e-5a2f-a644-b32076dd687a
 
 	/// Use with DimDropoffZone.
-	measure Drop-offs = [Zone Pair Trips]
+	measure 'Drop-offs' = [Zone Pair Trips]
 		formatString: #,0
 		displayFolder: 4 Zone flows
 		lineageTag: eaedce6f-5881-55d9-9d49-7041d4d01e61

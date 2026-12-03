@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'↺  Reset filters'"
+                  "Value": "'\u21ba  Reset filters'"
                 }
               }
             },

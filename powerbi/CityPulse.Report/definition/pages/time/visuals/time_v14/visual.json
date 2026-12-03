@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
   "name": "time_v14",
   "position": {
     "x": 212,
@@ -27,26 +27,7 @@
                 }
               },
               "queryRef": "DimTime.hour",
-              "nativeQueryRef": "hour",
-              "active": true
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DimDate"
-                    }
-                  },
-                  "Property": "day_type"
-                }
-              },
-              "queryRef": "DimDate.day_type",
-              "nativeQueryRef": "day_type"
+              "nativeQueryRef": "hour"
             }
           ]
         },
@@ -67,9 +48,28 @@
               "nativeQueryRef": "Avg Trips per Day"
             }
           ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "day_type"
+                }
+              },
+              "queryRef": "DimDate.day_type",
+              "nativeQueryRef": "day_type"
+            }
+          ]
         }
       }
     },
+    "drillFilterOtherVisuals": true,
     "objects": {
       "categoryAxis": [
         {
@@ -376,7 +376,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

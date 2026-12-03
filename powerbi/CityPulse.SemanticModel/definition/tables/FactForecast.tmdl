@@ -3,8 +3,8 @@ table FactForecast
 
 	column zone_id
 		dataType: int64
-		isHidden
 		formatString: 0
+		isHidden
 		lineageTag: d75e16d4-9038-5ee8-b776-ec7b2aa6bcf7
 		summarizeBy: none
 		sourceColumn: zone_id
@@ -48,8 +48,8 @@ table FactForecast
 
 	column date_key
 		dataType: int64
-		isHidden
 		formatString: 0
+		isHidden
 		lineageTag: 10b7e2a5-e144-5e73-9cfd-9f31892bbb06
 		summarizeBy: none
 		sourceColumn: date_key

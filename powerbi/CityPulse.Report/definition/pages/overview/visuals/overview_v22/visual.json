@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
   "name": "overview_v22",
   "position": {
     "x": 212,
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "DimDate.month_start",
-              "nativeQueryRef": "month_start",
-              "active": true
+              "nativeQueryRef": "month_start"
             }
           ]
         },
@@ -52,6 +51,7 @@
         }
       }
     },
+    "drillFilterOtherVisuals": true,
     "objects": {
       "valueAxis": [
         {
@@ -407,7 +407,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

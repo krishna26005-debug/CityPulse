@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
   "name": "geography_v13",
   "position": {
     "x": 212,
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "DimPickupZone.borough",
-              "nativeQueryRef": "borough",
-              "active": true
+              "nativeQueryRef": "borough"
             }
           ]
         },
@@ -66,9 +65,11 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
+    "drillFilterOtherVisuals": true,
     "objects": {
       "labels": [
         {
@@ -401,7 +402,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

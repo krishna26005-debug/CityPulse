@@ -2,4 +2,3 @@ expression DataFolder = "C:\path\to\CityPulse\artifacts" meta [IsParameterQuery=
 	lineageTag: 6e49f986-bfd8-5ef8-84cf-f6b39c78b5a3
 
 	annotation PBI_ResultType = Text
-
