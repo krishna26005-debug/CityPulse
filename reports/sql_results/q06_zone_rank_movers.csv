@@ -1,0 +1,55 @@
+zone_label,first_3m,last_3m,change_pct,rank_first,rank_last
+Alphabet City (Manhattan),33993.0,48146.0,41.6,52,48
+Financial District South (Manhattan),38586.0,42044.0,9.0,50,51
+Financial District North (Manhattan),79665.0,85245.0,7.0,42,40
+Clinton West (Manhattan),78725.0,83308.0,5.8,43,42
+Lower East Side (Manhattan),140852.0,148546.0,5.5,33,27
+Central Harlem North (Manhattan),32354.0,34032.0,5.2,53,52
+Bloomingdale (Manhattan),30835.0,32339.0,4.9,54,53
+West Chelsea/Hudson Yards (Manhattan),202344.0,204772.0,1.2,23,20
+Kips Bay (Manhattan),119849.0,121262.0,1.2,38,33
+East Harlem North (Manhattan),43926.0,43861.0,-0.1,49,50
+Central Harlem (Manhattan),48386.0,47870.0,-1.1,48,49
+East Village (Manhattan),284883.0,276355.0,-3.0,15,10
+Yorkville East (Manhattan),149822.0,145138.0,-3.1,32,28
+Morningside Heights (Manhattan),64130.0,61543.0,-4.0,45,45
+Lenox Hill East (Manhattan),213185.0,203290.0,-4.6,21,21
+East Harlem South (Manhattan),81765.0,78028.0,-4.6,41,43
+Manhattan Valley (Manhattan),88295.0,83444.0,-5.5,40,41
+Yorkville West (Manhattan),201685.0,190199.0,-5.7,24,22
+Penn Station/Madison Sq West (Manhattan),360611.0,339434.0,-5.9,6,5
+East Chelsea (Manhattan),296072.0,278530.0,-5.9,13,9
+Battery Park City (Manhattan),73214.0,68326.0,-6.7,44,44
+Little Italy/NoLiTa (Manhattan),127098.0,116603.0,-8.3,35,34
+UN/Turtle Bay South (Manhattan),123632.0,112784.0,-8.8,37,37
+West Village (Manhattan),254722.0,232158.0,-8.9,17,17
+Lenox Hill West (Manhattan),243119.0,221129.0,-9.0,19,18
+Lincoln Square West (Manhattan),128132.0,116239.0,-9.3,34,36
+SoHo (Manhattan),99106.0,89851.0,-9.3,39,39
+Sutton Place/Turtle Bay North (Manhattan),180271.0,162915.0,-9.6,25,25
+Upper West Side North (Manhattan),204520.0,183357.0,-10.3,22,24
+Flatiron (Manhattan),177598.0,159022.0,-10.5,26,26
+JFK Airport (Queens),486858.0,433663.0,-10.9,3,1
+Garment District (Manhattan),160156.0,142517.0,-11.0,31,31
+TriBeCa/Civic Center (Manhattan),162997.0,143460.0,-12.0,29,30
+World Trade Center (Manhattan),60170.0,52854.0,-12.2,46,46
+Clinton East (Manhattan),278109.0,243758.0,-12.4,16,16
+Murray Hill (Manhattan),309880.0,271165.0,-12.5,11,11
+Upper West Side South (Manhattan),291018.0,253490.0,-12.9,14,14
+Hudson Sq (Manhattan),59686.0,51673.0,-13.4,47,47
+Greenwich Village South (Manhattan),166934.0,143847.0,-13.8,27,29
+Midtown East (Manhattan),360508.0,309950.0,-14.0,7,6
+Midtown South (Manhattan),244727.0,209697.0,-14.3,18,19
+Meatpacking/West Village West (Manhattan),124228.0,106347.0,-14.4,36,38
+Union Sq (Manhattan),309890.0,265160.0,-14.4,10,13
+Greenwich Village North (Manhattan),163037.0,137799.0,-15.5,28,32
+Gramercy (Manhattan),217908.0,184052.0,-15.5,20,23
+Lincoln Square East (Manhattan),339755.0,280346.0,-17.5,8,8
+Midtown Center (Manhattan),507451.0,415286.0,-18.2,2,3
+Times Sq/Theatre District (Manhattan),366594.0,295752.0,-19.3,5,7
+LaGuardia Airport (Queens),331312.0,267150.0,-19.4,9,12
+Midtown North (Manhattan),303186.0,244018.0,-19.5,12,15
+Upper East Side South (Manhattan),534795.0,421431.0,-21.2,1,2
+Upper East Side North (Manhattan),463945.0,359180.0,-22.6,4,4
+Central Park (Manhattan),162881.0,116389.0,-28.5,30,35
+East Elmhurst (Queens),35534.0,22505.0,-36.7,51,54

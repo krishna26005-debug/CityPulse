@@ -1,0 +1,16 @@
+pair_rank,pickup_zone,dropoff_zone,same_zone,trips,avg_fare_usd,avg_distance_mi,avg_duration_min
+1,Upper East Side South,Upper East Side North,False,425357.0,8.94,1.03,7.5
+2,Upper East Side North,Upper East Side South,False,360182.0,9.56,1.02,8.3
+3,Upper East Side South,Upper East Side South,True,282987.0,7.43,0.64,6.0
+4,Upper East Side North,Upper East Side North,True,257385.0,6.82,0.62,5.0
+5,Midtown Center,Upper East Side South,False,197180.0,10.87,1.05,10.4
+6,Upper East Side South,Midtown Center,False,185247.0,11.09,1.04,10.7
+7,Midtown Center,Upper East Side North,False,158215.0,14.89,1.89,14.4
+8,Upper East Side South,Midtown East,False,150542.0,10.09,0.96,9.3
+9,Lincoln Square East,Upper West Side South,False,145878.0,8.19,0.97,6.3
+10,Upper West Side South,Lincoln Square East,False,140732.0,8.03,0.87,6.2
+11,Upper West Side South,Upper West Side North,False,140608.0,7.4,0.84,5.3
+12,Upper East Side North,Midtown Center,False,140558.0,15.52,1.87,15.2
+13,Lenox Hill West,Upper East Side North,False,134537.0,9.19,1.07,8.0
+14,JFK Airport,Outside of NYC,False,132968.0,106.46,20.72,43.7
+15,Upper East Side South,Lenox Hill West,False,127290.0,7.94,0.75,6.7

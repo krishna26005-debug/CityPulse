@@ -1,0 +1,35 @@
+relationship 19dca0a3-ce59-5d42-ab40-cd2332c6eed5
+	fromColumn: FactHourlyPickups.date_key
+	toColumn: DimDate.date_key
+
+relationship 24c13487-fbee-511f-bb2b-52efa6c640f1
+	fromColumn: FactHourlyPickups.pickup_hour
+	toColumn: DimTime.hour
+
+relationship 30d28731-93fd-5d25-bc8d-7135372c27f0
+	fromColumn: FactHourlyPickups.pu_location_id
+	toColumn: DimPickupZone.zone_id
+
+relationship 9a6031be-76f2-52d5-bc76-791efa77b91d
+	fromColumn: FactZonePairMonthly.month_key
+	toColumn: DimDate.date_key
+
+relationship 75a9d37c-e565-5c1f-8120-44262210082e
+	fromColumn: FactZonePairMonthly.pu_location_id
+	toColumn: DimPickupZone.zone_id
+
+relationship 5b8899f6-ecae-5438-ac05-450802380409
+	fromColumn: FactZonePairMonthly.do_location_id
+	toColumn: DimDropoffZone.zone_id
+
+relationship f3959f9b-899d-5682-9eac-c05ab45484dc
+	fromColumn: FactMonthlyKPIs.month_key
+	toColumn: DimDate.date_key
+
+relationship 23fcdf28-dc5d-5dfd-a1c4-afda584fd7dd
+	fromColumn: FactForecast.date_key
+	toColumn: DimDate.date_key
+
+relationship 0fd5d66c-dc72-5f24-9f5f-9d160e21bf3f
+	fromColumn: FactForecast.zone_id
+	toColumn: DimPickupZone.zone_id

@@ -1,0 +1,36 @@
+# CityPulse pipeline configuration.
+# All paths are relative to the project root unless overridden by environment variables:
+#   CITYPULSE_DATA_DIR  -> where raw/processed/warehouse data lives (default: ./data)
+#   CITYPULSE_EVENTS_DB -> DuckDB file for incoming (replay/sandbox/real) events
+
+[source]
+dataset = "yellow"
+base_url = "https://d37ci6vzurychx.cloudfront.net/trip-data"
+zone_lookup_url = "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv"
+zone_shapes_url = "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip"
+landing_page = "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page"
+
+[period]
+# Inclusive month range used for historical analytics.
+start_month = "2025-04"
+end_month = "2026-09"
+
+[cleaning]
+# Bump this when cleaning rules change so processed months are rebuilt.
+rules_version = 1
+max_duration_minutes = 360      # trips longer than 6 h are flagged invalid
+min_duration_minutes = 1        # shorter than 1 minute flagged invalid
+max_distance_miles = 100        # longer than 100 miles flagged invalid
+max_fare_amount = 1000          # fares above $1,000 flagged as outliers
+# Trips whose pickup falls outside the source file's month by more than this many days are flagged.
+month_tolerance_days = 0
+
+[forecast]
+train_end = "2026-03-31"
+validation_end = "2026-06-30"
+test_end = "2026-09-30"
+min_avg_daily_pickups = 10      # zones below this (in training data) are excluded from model evaluation
+
+[freshness]
+# TLC normally publishes with roughly a two-month lag; warn if the newest month is older than this.
+stale_after_months = 4

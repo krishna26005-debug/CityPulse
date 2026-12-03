@@ -1,0 +1,31 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Heavy / local data (re-created by scripts/run_pipeline.py)
+data/raw/
+data/reference/
+data/processed/
+data/warehouse/
+data/live/
+data/logs/
+data/tmp/
+*.duckdb
+*.duckdb.wal
+*.part
+
+# Power BI local cache and user settings
+powerbi/**/.pbi/cache.abf
+powerbi/**/.pbi/localSettings.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets (never commit)
+.env
+.streamlit/secrets.toml

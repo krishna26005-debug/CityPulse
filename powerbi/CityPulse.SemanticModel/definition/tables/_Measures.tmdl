@@ -1,0 +1,201 @@
+table _Measures
+	lineageTag: 6b1887d8-5e99-5727-b569-8d659c53d446
+
+	/// Eligible completed trips (observed activity), dated by pickup.
+	measure 'Total Trips' = SUM(FactHourlyPickups[trips])
+		formatString: #,0
+		displayFolder: 1 Volume
+		lineageTag: f40ee7f4-6eb4-538b-b37b-125d3f96e415
+
+	/// Calendar days in the current date filter.
+	measure 'Days in Period' = COUNTROWS(DimDate)
+		formatString: #,0
+		displayFolder: 1 Volume
+		lineageTag: 6c3d0e97-e5fa-57ca-8f6f-dc0672248562
+
+	/// Trips / calendar days (days with no trips count in the denominator).
+	measure 'Avg Trips per Day' = DIVIDE([Total Trips], [Days in Period])
+		formatString: #,0
+		displayFolder: 1 Volume
+		lineageTag: 9105f84d-8b8e-51f6-b917-e96b313605da
+
+	measure 'Weekend Trips' = CALCULATE([Total Trips], DimDate[is_weekend] = TRUE())
+		formatString: #,0
+		displayFolder: 1 Volume
+		lineageTag: 56b65df9-32c7-5333-a89a-3959d2111df6
+
+	measure 'Weekend Share %' = DIVIDE([Weekend Trips], [Total Trips])
+		formatString: 0.0%
+		displayFolder: 1 Volume
+		lineageTag: 13170357-6606-5bfa-91bf-8756eb90dce1
+
+	/// Share of trips in the current filter that start in the zone(s) in context.
+	measure 'Pickup Share %' = DIVIDE([Total Trips], CALCULATE([Total Trips], ALL(DimPickupZone)))
+		formatString: 0.00%
+		displayFolder: 1 Volume
+		lineageTag: d45802e2-e05a-5bc0-a846-69c3c5c70075
+
+	measure 'Pickup Zone Rank' = IF(HASONEVALUE(DimPickupZone[zone_label]), RANKX(ALL(DimPickupZone[zone_label]), [Total Trips], , DESC, Dense))
+		formatString: 0
+		displayFolder: 1 Volume
+		lineageTag: 4518d837-fe38-5544-aa70-1426612be03f
+
+	measure 'Trips Previous Month' = CALCULATE([Total Trips], DATEADD(DimDate[date], -1, MONTH))
+		formatString: #,0
+		displayFolder: 2 Period comparison
+		lineageTag: fbba8ed6-390f-5118-baaf-feae91de07d0
+
+	/// Change vs the previous month. Blank unless exactly one month is in context (avoids misleading totals).
+	measure 'Trips MoM %' =
+			VAR prev = [Trips Previous Month]
+			RETURN IF(HASONEVALUE(DimDate[year_month]) && NOT ISBLANK(prev),
+			    DIVIDE([Total Trips] - prev, prev))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2 Period comparison
+		lineageTag: bfed8f78-2b24-5acc-b334-bffc0da75027
+
+	measure 'Trips Same Period Last Year' = CALCULATE([Total Trips], SAMEPERIODLASTYEAR(DimDate[date]))
+		formatString: #,0
+		displayFolder: 2 Period comparison
+		lineageTag: 1cee69e4-f413-527f-8cf7-8987b2f26dcf
+
+	/// Blank unless one month is in context and last year is in the data.
+	measure 'Trips YoY %' =
+			VAR prev = [Trips Same Period Last Year]
+			RETURN IF(HASONEVALUE(DimDate[year_month]) && NOT ISBLANK(prev),
+			    DIVIDE([Total Trips] - prev, prev))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2 Period comparison
+		lineageTag: a5ae8435-fdc6-545d-8dbc-b9032cdbb458
+
+	/// Sum of metered fare_amount (no tips, tolls, surcharges).
+	measure 'Total Fare' = SUM(FactHourlyPickups[fare_sum])
+		formatString: $#,0
+		displayFolder: 3 Trip profile
+		lineageTag: 5eb48fae-5b85-54e9-a52e-13dcdb466ad6
+
+	measure 'Avg Fare per Trip' = DIVIDE([Total Fare], [Total Trips])
+		formatString: $#,0.00
+		displayFolder: 3 Trip profile
+		lineageTag: c9798313-c237-504d-bccd-45d83c30bea6
+
+	/// Includes surcharges, tolls and card tips.
+	measure 'Avg Total Amount per Trip' = DIVIDE(SUM(FactHourlyPickups[total_amount_sum]), [Total Trips])
+		formatString: $#,0.00
+		displayFolder: 3 Trip profile
+		lineageTag: ee7a8cd5-6522-5986-b4d0-2c0818b3c257
+
+	measure 'Avg Trip Distance (mi)' = DIVIDE(SUM(FactHourlyPickups[distance_sum]), [Total Trips])
+		formatString: 0.00
+		displayFolder: 3 Trip profile
+		lineageTag: fa625ceb-5fc0-5999-80e7-3f606927192b
+
+	measure 'Avg Trip Duration (min)' = DIVIDE(SUM(FactHourlyPickups[duration_min_sum]), [Total Trips])
+		formatString: 0.0
+		displayFolder: 3 Trip profile
+		lineageTag: 283f7c90-1562-5a92-8d82-71239c00d251
+
+	/// Trip-weighted: total miles / total trip hours.
+	measure 'Avg Speed (mph)' = DIVIDE(SUM(FactHourlyPickups[distance_sum]), SUM(FactHourlyPickups[duration_min_sum]) / 60)
+		formatString: 0.0
+		displayFolder: 3 Trip profile
+		lineageTag: e5f11802-32f7-55c4-a2bf-ae0d5833cd65
+
+	/// Exact monthly median from SQL; shown only when one month is in context.
+	measure 'Median Trip Duration (min)' = IF(HASONEVALUE(DimDate[year_month]), MAX(FactMonthlyKPIs[median_duration_min]))
+		formatString: 0.0
+		displayFolder: 3 Trip profile
+		lineageTag: 9dd660f0-e551-5038-99e7-b25772c2a6ed
+
+	/// Trips by pickup and drop-off zone (monthly grain; filter by month).
+	measure 'Zone Pair Trips' = SUM(FactZonePairMonthly[trips])
+		formatString: #,0
+		displayFolder: 4 Zone flows
+		lineageTag: 84fc3595-3a3e-5a2f-a644-b32076dd687a
+
+	/// Use with DimDropoffZone.
+	measure 'Drop-offs' = [Zone Pair Trips]
+		formatString: #,0
+		displayFolder: 4 Zone flows
+		lineageTag: eaedce6f-5881-55d9-9d49-7041d4d01e61
+
+	measure 'Avg Fare per Pair Trip' = DIVIDE(SUM(FactZonePairMonthly[fare_sum]), [Zone Pair Trips])
+		formatString: $#,0.00
+		displayFolder: 4 Zone flows
+		lineageTag: b79b913a-3a33-56a8-87d7-6fd5688d1549
+
+	/// Test period 2026-07-01..2026-09-30.
+	measure 'Actual Pickups (test)' = SUM(FactForecast[pickups])
+		formatString: #,0
+		displayFolder: 5 Forecast
+		lineageTag: f2e7b9ad-ec9f-5a74-9f23-24dab610c2a6
+
+	measure 'Model Forecast' = SUM(FactForecast[model_forecast])
+		formatString: #,0
+		displayFolder: 5 Forecast
+		lineageTag: 4466153a-037b-52cf-ae5b-108a26bb2e6b
+
+	/// Same day last week.
+	measure 'Seasonal Naive Forecast' = SUM(FactForecast[seasonal_naive_last_week])
+		formatString: #,0
+		displayFolder: 5 Forecast
+		lineageTag: 7cc54439-fe62-5b94-8df2-b8d5859a5809
+
+	measure 'Previous Day Forecast' = SUM(FactForecast[naive_previous_day])
+		formatString: #,0
+		displayFolder: 5 Forecast
+		lineageTag: 44ecea7d-1c8c-50d3-8dc5-813594e0c7dd
+
+	measure 'Model Abs Error' = SUMX(FactForecast, ABS(FactForecast[model_forecast] - FactForecast[pickups]))
+		formatString: #,0
+		displayFolder: 5 Forecast
+		lineageTag: 6e00fad1-2a38-5cdc-b393-8dfb899caf90
+
+	measure 'Seasonal Naive Abs Error' = SUMX(FactForecast, ABS(FactForecast[seasonal_naive_last_week] - FactForecast[pickups]))
+		formatString: #,0
+		displayFolder: 5 Forecast
+		lineageTag: 5c1ffa1b-30de-59b6-a676-dce298b767a4
+
+	measure 'Previous Day Abs Error' = SUMX(FactForecast, ABS(FactForecast[naive_previous_day] - FactForecast[pickups]))
+		formatString: #,0
+		displayFolder: 5 Forecast
+		lineageTag: d6faf728-60f8-5a04-9973-86799421b3d9
+
+	measure 'Model WAPE %' = DIVIDE([Model Abs Error], [Actual Pickups (test)])
+		formatString: 0.00%
+		displayFolder: 5 Forecast
+		lineageTag: 50d2776c-58e1-58f5-adb8-87a28b730839
+
+	measure 'Seasonal Naive WAPE %' = DIVIDE([Seasonal Naive Abs Error], [Actual Pickups (test)])
+		formatString: 0.00%
+		displayFolder: 5 Forecast
+		lineageTag: c457af03-4550-59a5-bfcb-3a3a8aa139c7
+
+	measure 'Previous Day WAPE %' = DIVIDE([Previous Day Abs Error], [Actual Pickups (test)])
+		formatString: 0.00%
+		displayFolder: 5 Forecast
+		lineageTag: 9c73b921-f919-5717-9e65-62e7726e9af5
+
+	/// Percentage points; positive = model more accurate.
+	measure 'WAPE Gain vs Seasonal Naive (pts)' = ([Seasonal Naive WAPE %] - [Model WAPE %]) * 100
+		formatString: 0.00
+		displayFolder: 5 Forecast
+		lineageTag: e306b0f7-4c92-5ba9-ae8a-a4666c6776a3
+
+	measure 'Model Bias %' = DIVIDE([Model Forecast] - [Actual Pickups (test)], [Actual Pickups (test)])
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 5 Forecast
+		lineageTag: 7282a9ad-0f59-550d-b7c7-46ed873800f1
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: a4efdcf0-1357-50ae-9ee6-caf524adaa78
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("Placeholder", BLANK())
+

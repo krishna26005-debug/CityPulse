@@ -1,0 +1,383 @@
+{
+  "months": {
+    "2025-04": {
+      "source_rows": 3970553,
+      "eligible_rows": 3659357,
+      "excluded_rows": 311196,
+      "flags": {
+        "flag_outside_month": 7,
+        "flag_missing_timestamp": 0,
+        "flag_invalid_zone": 0,
+        "flag_nonpositive_duration": 34769,
+        "flag_duration_too_short": 44105,
+        "flag_duration_too_long": 1384,
+        "flag_invalid_distance": 91745,
+        "flag_nonpositive_fare": 188215,
+        "flag_fare_outlier": 3,
+        "flag_exact_duplicate": 0,
+        "flag_unknown_zone": 29100,
+        "flag_missing_passenger_count": 745730,
+        "flag_dst_window": 0
+      },
+      "rules_version": 1
+    },
+    "2025-05": {
+      "source_rows": 4591845,
+      "eligible_rows": 4078050,
+      "excluded_rows": 513795,
+      "flags": {
+        "flag_outside_month": 24,
+        "flag_missing_timestamp": 0,
+        "flag_invalid_zone": 0,
+        "flag_nonpositive_duration": 64272,
+        "flag_duration_too_short": 49726,
+        "flag_duration_too_long": 1313,
+        "flag_invalid_distance": 141491,
+        "flag_nonpositive_fare": 327391,
+        "flag_fare_outlier": 3,
+        "flag_exact_duplicate": 0,
+        "flag_unknown_zone": 34771,
+        "flag_missing_passenger_count": 1196176,
+        "flag_dst_window": 0
+      },
+      "rules_version": 1
+    },
+    "2025-06": {
+      "source_rows": 4322960,
+      "eligible_rows": 3855784,
+      "excluded_rows": 467176,
+      "flags": {
+        "flag_outside_month": 20,
+        "flag_missing_timestamp": 0,
+        "flag_invalid_zone": 0,
+        "flag_nonpositive_duration": 68583,
+        "flag_duration_too_short": 48097,
+        "flag_duration_too_long": 1175,
+        "flag_invalid_distance": 135160,
+        "flag_nonpositive_fare": 277565,
+        "flag_fare_outlier": 6,
+        "flag_exact_duplicate": 0,
+        "flag_unknown_zone": 33016,
+        "flag_missing_passenger_count": 1212946,
+        "flag_dst_window": 0
+      },
+      "rules_version": 1
+    },
+    "2025-07": {
+      "source_rows": 3898963,
+      "eligible_rows": 3482408,
+      "excluded_rows": 416555,
+      "flags": {
+        "flag_outside_month": 7,
+        "flag_missing_timestamp": 0,
+        "flag_invalid_zone": 0,
+        "flag_nonpositive_duration": 56064,
+        "flag_duration_too_short": 46206,
+        "flag_duration_too_long": 934,
+        "flag_invalid_distance": 124048,
+        "flag_nonpositive_fare": 248514,
+        "flag_fare_outlier": 6,
+        "flag_exact_duplicate": 1,
+        "flag_unknown_zone": 31914,
+        "flag_missing_passenger_count": 1038755,
+        "flag_dst_window": 0
+      },
+      "rules_version": 1
+    },
+    "2025-08": {
+      "source_rows": 3574091,
+      "eligible_rows": 3168214,
+      "excluded_rows": 405877,
+      "flags": {
+        "flag_outside_month": 17,
+        "flag_missing_timestamp": 0,
+        "flag_invalid_zone": 0,
+        "flag_nonpositive_duration": 47833,
+        "flag_duration_too_short": 47143,
+        "flag_duration_too_long": 1028,
+        "flag_invalid_distance": 105429,
+        "flag_nonpositive_fare": 262659,
+        "flag_fare_outlier": 6,
+        "flag_exact_duplicate": 0,
+        "flag_unknown_zone": 32089,
+        "flag_missing_passenger_count": 886234,
+        "flag_dst_window": 0
+      },
+      "rules_version": 1
+    },
+    "2025-09": {
+      "source_rows": 4251015,
+      "eligible_rows": 3824211,
+      "excluded_rows": 426804,
+      "flags": {
+        "flag_outside_month": 7,
+        "flag_missing_timestamp": 0,
+        "flag_invalid_zone": 0,
+        "flag_nonpositive_duration": 57179,
+        "flag_duration_too_short": 50757,
+        "flag_duration_too_long": 1209,
+        "flag_invalid_distance": 124697,
+        "flag_nonpositive_fare": 254442,
+        "flag_fare_outlier": 3,
+        "flag_exact_duplicate": 0,
+        "flag_unknown_zone": 32074,
+        "flag_missing_passenger_count": 1067195,
+        "flag_dst_window": 0
+      },
+      "rules_version": 1
+    },
+    "2025-10": {
+      "source_rows": 4428699,
+      "eligible_rows": 3929558,
+      "excluded_rows": 499141,
+      "flags": {
+        "flag_outside_month": 13,
+        "flag_missing_timestamp": 0,
+        "flag_invalid_zone": 0,
+        "flag_nonpositive_duration": 67968,
+        "flag_duration_too_short": 50634,
+        "flag_duration_too_long": 1254,
+        "flag_invalid_distance": 125828,
+        "flag_nonpositive_fare": 323421,
+        "flag_fare_outlier": 2,
+        "flag_exact_duplicate": 0,
+        "flag_unknown_zone": 33545,
+        "flag_missing_passenger_count": 990887,
+        "flag_dst_window": 0
+      },
+      "rules_version": 1
+    },
+    "2025-11": {
+      "source_rows": 4181444,
+      "eligible_rows": 3630191,
+      "excluded_rows": 551253,
+      "flags": {
+        "flag_outside_month": 24,
+        "flag_missing_timestamp": 0,
+        "flag_invalid_zone": 0,
+        "flag_nonpositive_duration": 62120,
+        "flag_duration_too_short": 44855,
+        "flag_duration_too_long": 1363,
+        "flag_invalid_distance": 109643,
+        "flag_nonpositive_fare": 397597,
+        "flag_fare_outlier": 8,
+        "flag_exact_duplicate": 0,
+        "flag_unknown_zone": 31090,
+        "flag_missing_passenger_count": 1014740,
+        "flag_dst_window": 155109
+      },
+      "rules_version": 1
+    },
+    "2025-12": {
+      "source_rows": 4305006,
+      "eligible_rows": 4035348,
+      "excluded_rows": 269658,
+      "flags": {
+        "flag_outside_month": 9,
+        "flag_missing_timestamp": 0,
+        "flag_invalid_zone": 0,
+        "flag_nonpositive_duration": 58021,
+        "flag_duration_too_short": 47113,
+        "flag_duration_too_long": 1547,
+        "flag_invalid_distance": 152853,
+        "flag_nonpositive_fare": 50813,
+        "flag_fare_outlier": 4,
+        "flag_exact_duplicate": 0,
+        "flag_unknown_zone": 32278,
+        "flag_missing_passenger_count": 1195482,
+        "flag_dst_window": 0
+      },
+      "rules_version": 1
+    },
+    "2026-01": {
+      "source_rows": 3724889,
+      "eligible_rows": 3504995,
+      "excluded_rows": 219894,
+      "flags": {
+        "flag_outside_month": 7,
+        "flag_missing_timestamp": 0,
+        "flag_invalid_zone": 0,
+        "flag_nonpositive_duration": 45070,
+        "flag_duration_too_short": 38677,
+        "flag_duration_too_long": 1309,
+        "flag_invalid_distance": 125900,
+        "flag_nonpositive_fare": 41592,
+        "flag_fare_outlier": 2,
+        "flag_exact_duplicate": 0,
+        "flag_unknown_zone": 25251,
+        "flag_missing_passenger_count": 1088058,
+        "flag_dst_window": 0
+      },
+      "rules_version": 1
+    },
+    "2026-02": {
+      "source_rows": 3399866,
+      "eligible_rows": 3200082,
+      "excluded_rows": 199784,
+      "flags": {
+        "flag_outside_month": 16,
+        "flag_missing_timestamp": 0,
+        "flag_invalid_zone": 0,
+        "flag_nonpositive_duration": 40598,
+        "flag_duration_too_short": 33007,
+        "flag_duration_too_long": 1122,
+        "flag_invalid_distance": 123422,
+        "flag_nonpositive_fare": 29171,
+        "flag_fare_outlier": 5,
+        "flag_exact_duplicate": 0,
+        "flag_unknown_zone": 21888,
+        "flag_missing_passenger_count": 1023317,
+        "flag_dst_window": 0
+      },
+      "rules_version": 1
+    },
+    "2026-03": {
+      "source_rows": 3952451,
+      "eligible_rows": 3749882,
+      "excluded_rows": 202569,
+      "flags": {
+        "flag_outside_month": 19,
+        "flag_missing_timestamp": 0,
+        "flag_invalid_zone": 0,
+        "flag_nonpositive_duration": 49133,
+        "flag_duration_too_short": 40057,
+        "flag_duration_too_long": 814,
+        "flag_invalid_distance": 121371,
+        "flag_nonpositive_fare": 23802,
+        "flag_fare_outlier": 2,
+        "flag_exact_duplicate": 0,
+        "flag_unknown_zone": 23865,
+        "flag_missing_passenger_count": 945748,
+        "flag_dst_window": 117130
+      },
+      "rules_version": 1
+    },
+    "2026-04": {
+      "source_rows": 3831240,
+      "eligible_rows": 3661943,
+      "excluded_rows": 169297,
+      "flags": {
+        "flag_outside_month": 12,
+        "flag_missing_timestamp": 0,
+        "flag_invalid_zone": 0,
+        "flag_nonpositive_duration": 49511,
+        "flag_duration_too_short": 38665,
+        "flag_duration_too_long": 853,
+        "flag_invalid_distance": 93651,
+        "flag_nonpositive_fare": 17300,
+        "flag_fare_outlier": 3,
+        "flag_exact_duplicate": 0,
+        "flag_unknown_zone": 23623,
+        "flag_missing_passenger_count": 799786,
+        "flag_dst_window": 0
+      },
+      "rules_version": 1
+    },
+    "2026-05": {
+      "source_rows": 4090836,
+      "eligible_rows": 3899091,
+      "excluded_rows": 191745,
+      "flags": {
+        "flag_outside_month": 14,
+        "flag_missing_timestamp": 0,
+        "flag_invalid_zone": 0,
+        "flag_nonpositive_duration": 52063,
+        "flag_duration_too_short": 41292,
+        "flag_duration_too_long": 965,
+        "flag_invalid_distance": 113167,
+        "flag_nonpositive_fare": 17329,
+        "flag_fare_outlier": 7,
+        "flag_exact_duplicate": 0,
+        "flag_unknown_zone": 25260,
+        "flag_missing_passenger_count": 955371,
+        "flag_dst_window": 0
+      },
+      "rules_version": 1
+    },
+    "2026-06": {
+      "source_rows": 3837248,
+      "eligible_rows": 3632836,
+      "excluded_rows": 204412,
+      "flags": {
+        "flag_outside_month": 17,
+        "flag_missing_timestamp": 0,
+        "flag_invalid_zone": 0,
+        "flag_nonpositive_duration": 49807,
+        "flag_duration_too_short": 41820,
+        "flag_duration_too_long": 857,
+        "flag_invalid_distance": 128255,
+        "flag_nonpositive_fare": 16934,
+        "flag_fare_outlier": 6,
+        "flag_exact_duplicate": 0,
+        "flag_unknown_zone": 26966,
+        "flag_missing_passenger_count": 1013500,
+        "flag_dst_window": 0
+      },
+      "rules_version": 1
+    },
+    "2026-07": {
+      "source_rows": 3530109,
+      "eligible_rows": 3334004,
+      "excluded_rows": 196105,
+      "flags": {
+        "flag_outside_month": 46,
+        "flag_missing_timestamp": 0,
+        "flag_invalid_zone": 0,
+        "flag_nonpositive_duration": 42316,
+        "flag_duration_too_short": 39426,
+        "flag_duration_too_long": 743,
+        "flag_invalid_distance": 128494,
+        "flag_nonpositive_fare": 16969,
+        "flag_fare_outlier": 8,
+        "flag_exact_duplicate": 0,
+        "flag_unknown_zone": 27860,
+        "flag_missing_passenger_count": 969727,
+        "flag_dst_window": 0
+      },
+      "rules_version": 1
+    },
+    "2026-08": {
+      "source_rows": 3336716,
+      "eligible_rows": 3152426,
+      "excluded_rows": 184290,
+      "flags": {
+        "flag_outside_month": 15,
+        "flag_missing_timestamp": 0,
+        "flag_invalid_zone": 0,
+        "flag_nonpositive_duration": 43185,
+        "flag_duration_too_short": 36535,
+        "flag_duration_too_long": 652,
+        "flag_invalid_distance": 119194,
+        "flag_nonpositive_fare": 17289,
+        "flag_fare_outlier": 9,
+        "flag_exact_duplicate": 7,
+        "flag_unknown_zone": 26773,
+        "flag_missing_passenger_count": 921181,
+        "flag_dst_window": 0
+      },
+      "rules_version": 1
+    },
+    "2026-09": {
+      "source_rows": 3876044,
+      "eligible_rows": 3656719,
+      "excluded_rows": 219325,
+      "flags": {
+        "flag_outside_month": 22,
+        "flag_missing_timestamp": 0,
+        "flag_invalid_zone": 0,
+        "flag_nonpositive_duration": 48202,
+        "flag_duration_too_short": 36099,
+        "flag_duration_too_long": 634,
+        "flag_invalid_distance": 147283,
+        "flag_nonpositive_fare": 16600,
+        "flag_fare_outlier": 4,
+        "flag_exact_duplicate": 0,
+        "flag_unknown_zone": 25940,
+        "flag_missing_passenger_count": 1190413,
+        "flag_dst_window": 0
+      },
+      "rules_version": 1
+    }
+  },
+  "updated_at": "2026-12-03T11:03:06+00:00"
+}

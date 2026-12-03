@@ -1,0 +1,136 @@
+{
+  "built_at": "2026-12-03T11:03:42+00:00",
+  "months": [
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09"
+  ],
+  "period_start": "2025-04-01",
+  "period_end": "2026-09-30",
+  "totals": {
+    "source_rows": 71103975,
+    "eligible_trips": 65455099,
+    "pickup_zones": 262,
+    "dropoff_zones": 262,
+    "first_date": "2025-04-01T00:00:00",
+    "last_date": "2026-09-30T00:00:00"
+  },
+  "reconciliation": [
+    {
+      "check_name": "source rows = eligible + excluded",
+      "expected": 71103975,
+      "actual": 71103975,
+      "passed": true
+    },
+    {
+      "check_name": "hourly aggregate trips = eligible trips",
+      "expected": 65455099,
+      "actual": 65455099,
+      "passed": true
+    },
+    {
+      "check_name": "daily zone pickups = eligible trips",
+      "expected": 65455099,
+      "actual": 65455099,
+      "passed": true
+    },
+    {
+      "check_name": "daily zone drop-offs = eligible trips",
+      "expected": 65455099,
+      "actual": 65455099,
+      "passed": true
+    },
+    {
+      "check_name": "zone-pair flows = eligible trips",
+      "expected": 65455099,
+      "actual": 65455099,
+      "passed": true
+    },
+    {
+      "check_name": "daily KPI trips = eligible trips",
+      "expected": 65455099,
+      "actual": 65455099,
+      "passed": true
+    },
+    {
+      "check_name": "monthly KPI trips = eligible trips",
+      "expected": 65455099,
+      "actual": 65455099,
+      "passed": true
+    },
+    {
+      "check_name": "pickup-zone join does not inflate",
+      "expected": 65455099,
+      "actual": 65455099,
+      "passed": true
+    },
+    {
+      "check_name": "pickup+dropoff+date joins do not inflate",
+      "expected": 65455099,
+      "actual": 65455099,
+      "passed": true
+    },
+    {
+      "check_name": "eligible trips with zone missing from dim_zone",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check_name": "duplicate keys in dim_zone",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check_name": "duplicate keys in dim_date",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check_name": "eligible trips outside dim_date",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check_name": "hourly fare sum = trip-level fare sum (cents)",
+      "expected": 137014575061,
+      "actual": 137014575061,
+      "passed": true
+    },
+    {
+      "check_name": "daily KPI fare sum = trip-level fare sum (cents)",
+      "expected": 137014575061,
+      "actual": 137014575061,
+      "passed": true
+    }
+  ],
+  "reconciliation_passed": true,
+  "analysis_queries": {
+    "q01_monthly_trips_trend": 18,
+    "q02_hourly_weekday_vs_weekend": 24,
+    "q03_top_pickup_zones": 15,
+    "q04_borough_pickups_vs_dropoffs": 8,
+    "q05_top_zone_pairs": 15,
+    "q06_zone_rank_movers": 54,
+    "q07_airport_trip_share": 18,
+    "q08_trip_profile_by_hour": 24
+  }
+}

@@ -1,0 +1,70 @@
+table FactZonePairMonthly
+	lineageTag: 9aba6b7d-7182-5c58-ae63-16efdc87fdb4
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: f8112557-acd7-5f59-9b07-c802a144dfe1
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column pu_location_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 528b655f-1ef3-5c53-a918-f1da94b27239
+		summarizeBy: none
+		sourceColumn: pu_location_id
+
+	column do_location_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 962234d6-4c6c-5c2d-8df5-6de67a271489
+		summarizeBy: none
+		sourceColumn: do_location_id
+
+	column trips
+		dataType: int64
+		formatString: 0
+		lineageTag: efe95959-ab8d-58a4-9c5d-60f3f3b2c912
+		summarizeBy: none
+		sourceColumn: trips
+
+	column fare_sum
+		dataType: double
+		lineageTag: e1901e9c-5980-52e1-a180-9c8693962131
+		summarizeBy: sum
+		sourceColumn: fare_sum
+
+	column distance_sum
+		dataType: double
+		lineageTag: 30d4365a-d138-5a10-8e35-78dae791a1c5
+		summarizeBy: sum
+		sourceColumn: distance_sum
+
+	column duration_min_sum
+		dataType: double
+		lineageTag: 6c097239-cf38-5454-b1d2-6ca32ea39dbd
+		summarizeBy: sum
+		sourceColumn: duration_min_sum
+
+	column month_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: e65a24f6-e678-59ed-b761-7e70cc536c20
+		summarizeBy: none
+		sourceColumn: month_key
+
+	partition FactZonePairMonthly = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\agg_zone_pair_flows.parquet")),
+				    Selected = Table.SelectColumns(Source, {"month_start", "pu_location_id", "do_location_id", "trips", "fare_sum", "distance_sum", "duration_min_sum"}),
+				    AddKey = Table.AddColumn(Selected, "month_key", each Date.Year([month_start]) * 10000 + Date.Month([month_start]) * 100 + 1, Int64.Type)
+				in
+				    AddKey
+

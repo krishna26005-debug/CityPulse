@@ -1,0 +1,43 @@
+table DimDropoffZone
+	lineageTag: 08cc854f-3587-52f0-9b40-f0f7fd9de596
+
+	column zone_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b1933e4c-0929-54f7-b4f9-13485707e88b
+		summarizeBy: none
+		sourceColumn: zone_id
+
+	column zone_name
+		dataType: string
+		lineageTag: 73bd9518-f76f-5038-9f5b-68620a96c6f0
+		summarizeBy: none
+		sourceColumn: zone_name
+
+	column borough
+		dataType: string
+		lineageTag: ceeeb787-6a26-57f1-b3cf-799209e59ed1
+		summarizeBy: none
+		sourceColumn: borough
+
+	column service_zone
+		dataType: string
+		lineageTag: 69a50c0d-a451-58cd-8a93-fa75d8c8017e
+		summarizeBy: none
+		sourceColumn: service_zone
+
+	column zone_label
+		dataType: string
+		lineageTag: ebf305f8-c644-5189-be34-eb66362b6a07
+		summarizeBy: none
+		sourceColumn: zone_label
+
+	partition DimDropoffZone = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_zone.parquet")),
+				    Selected = Table.SelectColumns(Source, {"zone_id", "zone_name", "borough", "service_zone", "zone_label"})
+				in
+				    Selected
+

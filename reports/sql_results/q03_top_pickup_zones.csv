@@ -1,0 +1,16 @@
+pickup_rank,pickup_zone,pickup_borough,pickups,share_pct,cumulative_share_pct
+1,Upper East Side South,Manhattan,2939204.0,4.49,4.5
+2,Midtown Center,Manhattan,2764994.0,4.22,8.7
+3,JFK Airport,Queens,2718504.0,4.15,12.9
+4,Upper East Side North,Manhattan,2566340.0,3.92,16.8
+5,Penn Station/Madison Sq West,Manhattan,2075516.0,3.17,20.0
+6,Midtown East,Manhattan,2035932.0,3.11,23.1
+7,Times Sq/Theatre District,Manhattan,1951969.0,2.98,26.1
+8,Lincoln Square East,Manhattan,1885365.0,2.88,28.9
+9,LaGuardia Airport,Queens,1755850.0,2.68,31.6
+10,Murray Hill,Manhattan,1729562.0,2.64,34.3
+11,Union Sq,Manhattan,1714946.0,2.62,36.9
+12,East Chelsea,Manhattan,1683312.0,2.57,39.4
+13,East Village,Manhattan,1680748.0,2.57,42.0
+14,Upper West Side South,Manhattan,1656063.0,2.53,44.5
+15,Midtown North,Manhattan,1647208.0,2.52,47.1

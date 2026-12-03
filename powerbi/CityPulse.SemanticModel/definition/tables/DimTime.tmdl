@@ -1,0 +1,40 @@
+table DimTime
+	lineageTag: 499622f9-65c6-5f42-bcae-344ea45f1823
+
+	column hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a794e5c-a5e2-58b6-941f-49560ba37732
+		summarizeBy: none
+		sourceColumn: hour
+
+	column hour_label
+		dataType: string
+		lineageTag: 299c9e47-1d9e-51f4-83b3-2de66e718f20
+		summarizeBy: none
+		sourceColumn: hour_label
+		sortByColumn: hour
+
+	column day_part
+		dataType: string
+		lineageTag: 1c0d108b-a386-5f6a-8947-7b2ea8317492
+		summarizeBy: none
+		sourceColumn: day_part
+		sortByColumn: day_part_order
+
+	column day_part_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e796b2e-8d50-5174-940d-b89e2f26f6f2
+		summarizeBy: none
+		sourceColumn: day_part_order
+
+	partition DimTime = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_time.parquet")),
+				    Selected = Table.SelectColumns(Source, {"hour", "hour_label", "day_part", "day_part_order"})
+				in
+				    Selected
+

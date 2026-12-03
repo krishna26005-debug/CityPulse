@@ -1,0 +1,115 @@
+table DimDate
+	lineageTag: ef2aaf32-1d46-5574-8d90-1d2b6e224d16
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fb922df-582e-5483-bc1c-11f5d7bd79de
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: b292efbd-6694-5692-8444-f72846492a2e
+		summarizeBy: none
+		sourceColumn: date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: c2525cdc-be79-56ea-a59f-7b7f3afe3cc7
+		summarizeBy: none
+		sourceColumn: year
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 8553488a-3b00-5aee-8ea9-7ac0851cdb7f
+		summarizeBy: none
+		sourceColumn: month_num
+
+	column month_short
+		dataType: string
+		lineageTag: 08e4bdb6-e55b-52ac-b19a-2b08b60920e8
+		summarizeBy: none
+		sourceColumn: month_short
+		sortByColumn: month_num
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 16733d64-88a1-579f-a94c-ae4878473be4
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column year_month
+		dataType: string
+		lineageTag: 42312a82-6db5-5ed6-bb24-9de258c8e896
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: de1fbd35-7eec-5bcd-ae3b-49b3a852610f
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column iso_dow
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f3dd8db-ed0d-5de7-b16f-141615654b60
+		summarizeBy: none
+		sourceColumn: iso_dow
+
+	column dow_short
+		dataType: string
+		lineageTag: a709c2b8-9835-5578-99c2-4b61e56fdc8d
+		summarizeBy: none
+		sourceColumn: dow_short
+		sortByColumn: iso_dow
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: 550578c2-c8bf-5231-883d-30f40b2f4ac2
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	column week_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 67a2194a-4b0d-59ec-9632-739cf0fda31e
+		summarizeBy: none
+		sourceColumn: week_start
+
+	column is_us_federal_holiday
+		dataType: boolean
+		lineageTag: c62f81c2-1425-5771-b68f-9a217c14d51b
+		summarizeBy: none
+		sourceColumn: is_us_federal_holiday
+
+	column holiday_name
+		dataType: string
+		lineageTag: e2c9504b-f125-5284-b8f9-f16a40c131f9
+		summarizeBy: none
+		sourceColumn: holiday_name
+
+	column day_type
+		dataType: string
+		lineageTag: 3e34717c-979b-52fa-972e-9fa657413a72
+		summarizeBy: none
+		sourceColumn: day_type
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_date.parquet")),
+				    Selected = Table.SelectColumns(Source, {"date_key", "date", "year", "month_num", "month_short", "month_start", "year_month", "quarter", "iso_dow", "dow_short", "is_weekend", "week_start", "is_us_federal_holiday", "holiday_name"}),
+				    AddDayType = Table.AddColumn(Selected, "day_type", each if [is_weekend] then "Weekend" else "Weekday", type text)
+				in
+				    AddDayType
+

@@ -1,0 +1,43 @@
+table DimPickupZone
+	lineageTag: b0b910c5-e0fd-5e2c-8b21-612ccd30c244
+
+	column zone_id
+		dataType: int64
+		formatString: 0
+		lineageTag: dce0b34f-58c9-57ab-aa13-8854820f28be
+		summarizeBy: none
+		sourceColumn: zone_id
+
+	column zone_name
+		dataType: string
+		lineageTag: ab837947-e2cb-5f02-8b6d-4aab5250192b
+		summarizeBy: none
+		sourceColumn: zone_name
+
+	column borough
+		dataType: string
+		lineageTag: 0f5a42f4-7aca-5163-8bfe-4624ffe236af
+		summarizeBy: none
+		sourceColumn: borough
+
+	column service_zone
+		dataType: string
+		lineageTag: 755b0186-0974-5583-acbc-90d79bcc5cb5
+		summarizeBy: none
+		sourceColumn: service_zone
+
+	column zone_label
+		dataType: string
+		lineageTag: 748b8b5f-6f1c-5a6e-a69e-4ad8bfa7683d
+		summarizeBy: none
+		sourceColumn: zone_label
+
+	partition DimPickupZone = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_zone.parquet")),
+				    Selected = Table.SelectColumns(Source, {"zone_id", "zone_name", "borough", "service_zone", "zone_label"})
+				in
+				    Selected
+

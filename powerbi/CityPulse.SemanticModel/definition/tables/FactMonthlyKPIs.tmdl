@@ -1,0 +1,54 @@
+table FactMonthlyKPIs
+	lineageTag: 09b96578-44e0-51ba-9b65-701c19e5e8ed
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: ac6013ef-a1eb-5611-8106-6c1d32e3cc70
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column trips
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b1ce4eb-775a-509e-a1e6-9ebe89ac0990
+		summarizeBy: none
+		sourceColumn: trips
+
+	column median_duration_min
+		dataType: double
+		lineageTag: 477dbf94-dec5-547b-b959-9668f92939f1
+		summarizeBy: sum
+		sourceColumn: median_duration_min
+
+	column median_distance_mi
+		dataType: double
+		lineageTag: 99944333-edef-5e9d-8466-a390979b8622
+		summarizeBy: sum
+		sourceColumn: median_distance_mi
+
+	column median_fare
+		dataType: double
+		lineageTag: e9a9c185-157b-59da-990c-b2f55ac9c79e
+		summarizeBy: sum
+		sourceColumn: median_fare
+
+	column month_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: edd12b8a-3620-523e-aba6-29f781312d9c
+		summarizeBy: none
+		sourceColumn: month_key
+
+	partition FactMonthlyKPIs = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\agg_monthly_kpis.parquet")),
+				    Selected = Table.SelectColumns(Source, {"month_start", "trips", "median_duration_min", "median_distance_mi", "median_fare"}),
+				    AddKey = Table.AddColumn(Selected, "month_key", each Date.Year([month_start]) * 10000 + Date.Month([month_start]) * 100 + 1, Int64.Type)
+				in
+				    AddKey
+

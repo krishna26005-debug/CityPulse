@@ -1,0 +1,17 @@
+.venv
+.git
+.github
+**/__pycache__
+.pytest_cache
+data/raw
+data/reference
+data/processed
+data/warehouse
+data/live
+data/logs
+powerbi
+docs
+reports
+tests
+*.duckdb
+*.duckdb.wal

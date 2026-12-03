@@ -1,0 +1,66 @@
+table FactForecast
+	lineageTag: 52eba6e4-3fbf-5390-bb84-ba629dd1d9a1
+
+	column zone_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: d75e16d4-9038-5ee8-b776-ec7b2aa6bcf7
+		summarizeBy: none
+		sourceColumn: zone_id
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 87d421ff-fb60-5778-a717-105935288ef6
+		summarizeBy: none
+		sourceColumn: date
+
+	column pickups
+		dataType: double
+		lineageTag: 1c829781-1c5d-520a-9c04-6dda41b74d3b
+		summarizeBy: sum
+		sourceColumn: pickups
+
+	column model_forecast
+		dataType: double
+		lineageTag: 3dff6feb-a6f5-5dab-aee2-5ce2792572ef
+		summarizeBy: sum
+		sourceColumn: model_forecast
+
+	column naive_previous_day
+		dataType: double
+		lineageTag: b2c8eb07-3876-5013-b524-aa585220fc4f
+		summarizeBy: sum
+		sourceColumn: naive_previous_day
+
+	column seasonal_naive_last_week
+		dataType: double
+		lineageTag: 40ea5c10-8761-5365-a0e6-53fb341627e5
+		summarizeBy: sum
+		sourceColumn: seasonal_naive_last_week
+
+	column moving_average_7d
+		dataType: double
+		lineageTag: 5a643d70-2fe4-5195-915b-cf9a9c801e3e
+		summarizeBy: sum
+		sourceColumn: moving_average_7d
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 10b7e2a5-e144-5e73-9cfd-9f31892bbb06
+		summarizeBy: none
+		sourceColumn: date_key
+
+	partition FactForecast = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\forecast\forecast_test.parquet")),
+				    Selected = Table.SelectColumns(Source, {"zone_id", "date", "pickups", "model_forecast", "naive_previous_day", "seasonal_naive_last_week", "moving_average_7d"}),
+				    AddKey = Table.AddColumn(Selected, "date_key", each Date.Year([date]) * 10000 + Date.Month([date]) * 100 + Date.Day([date]), Int64.Type)
+				in
+				    AddKey
+

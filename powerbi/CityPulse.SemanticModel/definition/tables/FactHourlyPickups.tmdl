@@ -1,0 +1,67 @@
+table FactHourlyPickups
+	lineageTag: 81c190e0-311d-5736-8ab5-574024ca8cfb
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 6c009cff-77ec-548c-9b3f-e834e48d59d8
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column pickup_hour
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: ec3f9933-3209-586d-9c08-d03f5ff035c7
+		summarizeBy: none
+		sourceColumn: pickup_hour
+
+	column pu_location_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 60d85c87-28c5-5973-92ef-f305d04a38f8
+		summarizeBy: none
+		sourceColumn: pu_location_id
+
+	column trips
+		dataType: int64
+		formatString: 0
+		lineageTag: 19a61b27-c54a-551c-9492-01f5c96a005a
+		summarizeBy: none
+		sourceColumn: trips
+
+	column fare_sum
+		dataType: double
+		lineageTag: 8fa4bee4-2e3e-5789-b59b-66e62f5cc06d
+		summarizeBy: sum
+		sourceColumn: fare_sum
+
+	column total_amount_sum
+		dataType: double
+		lineageTag: ec5a0db5-395f-5de0-9bf6-105b29bfec8d
+		summarizeBy: sum
+		sourceColumn: total_amount_sum
+
+	column distance_sum
+		dataType: double
+		lineageTag: c3918c96-ad70-5a3a-b1b5-343731ac0a4c
+		summarizeBy: sum
+		sourceColumn: distance_sum
+
+	column duration_min_sum
+		dataType: double
+		lineageTag: 8cae78b7-9aa0-5f9c-bf32-eb192c5f7f49
+		summarizeBy: sum
+		sourceColumn: duration_min_sum
+
+	partition FactHourlyPickups = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\agg_hourly_zone_trips.parquet")),
+				    Selected = Table.SelectColumns(Source, {"date_key", "pickup_hour", "pu_location_id", "trips", "fare_sum", "total_amount_sum", "distance_sum", "duration_min_sum"})
+				in
+				    Selected
+

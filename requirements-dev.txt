@@ -1,0 +1,7 @@
+# Pipeline + testing extras (geometry conversion, tests, screenshots).
+-r requirements.txt
+geopandas==1.2.1
+shapely==2.2.0
+pyproj==3.7.2
+pytest==9.2.0
+playwright==1.65.3

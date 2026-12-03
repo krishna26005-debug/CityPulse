@@ -1,0 +1,21 @@
+# Registry of incoming-event sources. Ingestion refuses any source that is not listed here.
+# `mode` is fixed per source so a file can never relabel itself (e.g. claim replay data is real).
+# `zone_system` must be "nyc_tlc_taxi_zones" for NYC zone validation; other cities need their own
+# zone dimension and are rejected until one is implemented.
+
+[sources.tlc-yellow-replay]
+mode = "replay"
+zone_system = "nyc_tlc_taxi_zones"
+description = "Historical replay: official TLC yellow-taxi trips re-sent through the ingestion path. Not current activity."
+
+[sources.sandbox]
+mode = "sandbox"
+zone_system = "nyc_tlc_taxi_zones"
+description = "Hand-made or generated test events. Not real trips."
+
+# No real-time source is connected. To add one, register it here with mode = "real",
+# document its authorization, and add tests. Example (disabled):
+# [sources.partner-feed]
+# mode = "real"
+# zone_system = "nyc_tlc_taxi_zones"
+# description = "Authorized partner feed (not implemented)"

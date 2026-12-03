@@ -1,0 +1,2 @@
+event_id,pickup_ts,dropoff_ts,pu_location_id,do_location_id,trip_distance,fare_amount,total_amount,passenger_count,record_version
+SANDBOX-TEST-0100,2026-10-01 06:40:00,2026-10-01 06:58:00,79,107,1.4,11.40,18.30,1,1
