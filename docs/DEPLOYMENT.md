@@ -1,10 +1,12 @@
 # Deployment
 
-**Status (2026-12-03):**
-- **Not publicly deployed yet.** No public URL exists. Publishing needs the owner's GitHub account
-  and authorisation (steps below).
+**Status (2026-12-04):**
+- Source: https://github.com/krishna26005-debug/CityPulse (pushed 2026-12-03).
+- **Not publicly deployed yet.** No public URL exists until the Streamlit Community Cloud steps
+  below are completed with the owner's account.
+- A fresh clone of the repository, run without any local data directory, rendered all seven app
+  pages with no exceptions (Streamlit AppTest, 2026-12-04).
 - Docker was verified locally (see "Docker").
-- GitHub Actions has not run yet, because the repository has not been pushed.
 
 The public app needs only what is in the repo:
 - `app/`, `src/`, `config/`, `.streamlit/`;
@@ -24,7 +26,7 @@ It does not download TLC data, train models or need secrets.
    The largest file is `artifacts/agg_hourly_zone_trips.parquet` (about 33 MB), below GitHub's
    100 MB per-file limit, so Git LFS is not needed.
 2. At https://share.streamlit.io choose **Create app → Deploy a public app from GitHub**:
-   - Repository: `<your-account>/citypulse`, branch `main`
+   - Repository: `krishna26005-debug/CityPulse`, branch `main`
    - Main file path: `app/app.py`
    - Advanced settings → Python version: **3.11**
    - No secrets are needed.
@@ -33,7 +35,7 @@ It does not download TLC data, train models or need secrets.
    - the sidebar shows "Data current" with source month 2026-09 (or "stale" once that is more than
      four months old);
    - on **Incoming events**, "Ingest next replay batch" increases the counters.
-4. Put the URL in `README.md` and set `GITHUB_URL` in `app/app.py`.
+4. Put the URL in `README.md`. (`GITHUB_URL` in `app/app.py` is already set.)
 
 Notes:
 - The event store is written to a temporary directory, so replay and sandbox state resets when

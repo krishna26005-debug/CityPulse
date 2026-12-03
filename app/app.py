@@ -20,7 +20,7 @@ st.set_page_config(page_title="CityPulse - NYC Taxi Operations Analytics", page_
 
 from components import data, ui  # noqa: E402
 
-GITHUB_URL = ""  # set after the repository is published
+GITHUB_URL = "https://github.com/krishna26005-debug/CityPulse"
 
 ui.apply_css()
 
